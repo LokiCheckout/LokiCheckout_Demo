@@ -22,11 +22,6 @@ class GridLayoutRepository extends ComponentRepository
 
     public function getValue(): mixed
     {
-        $currentGridLayout = (string)$this->getContext()->getCheckoutSession()->getCurrentGridLayout();
-        if (!empty($currentGridLayout)) {
-            return $currentGridLayout;
-        }
-
         return $this->config->getGridLayoutName();
     }
 

@@ -4,52 +4,51 @@ declare(strict_types=1);
 
 namespace LokiCheckout\Demo\Test\Unit\Component\GridLayout;
 
-use Loki\Components\Component\AbstractComponentContext;
 use Loki\Components\Component\ComponentInterface;
 use Loki\Components\Exception\RedirectException;
+use Loki\Components\Test\Unit\Mock\ComponentContextMock;
 use LokiCheckout\Core\Config\Config;
 use LokiCheckout\Core\Config\XmlConfig;
 use LokiCheckout\Core\Config\XmlConfig\Value\GridLayout;
-use LokiCheckout\Core\Test\Unit\Stub\CheckoutSessionStub;
-use LokiCheckout\Demo\Component\GridLayout\GridLayoutContext;
 use LokiCheckout\Demo\Component\GridLayout\GridLayoutRepository;
 use Magento\Checkout\Model\Session;
 use Magento\Framework\Message\ManagerInterface;
 use Magento\Framework\UrlFactory;
 use Magento\Framework\UrlInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Loki\Components\Test\Unit\Mock\ComponentContextMock;
 
 final class GridLayoutRepositoryTest extends TestCase
 {
     use ComponentContextMock;
 
-    final public function testGetValue()
+    public function testGetValueReturnsGridLayoutFromConfig(): void
     {
-        $checkoutSession = $this->createMock(CheckoutSessionStub::class);
-        $checkoutSession->method('getCurrentGridLayout')->willReturn('foobar');
-
-        $context = $this->createMock(GridLayoutContext::class);
-        $context->method('__call')->willReturn($checkoutSession);
-
         $component = $this->createMock(ComponentInterface::class);
-        $component->method('getContext')->willReturn($context);
+        $component->expects($this->never())->method('getContext');
 
-        $messageManager = $this->createMock(ManagerInterface::class);
         $config = $this->createMock(Config::class);
-        $xmlConfig = $this->createMock(XmlConfig::class);
-        $repository = new GridLayoutRepository($messageManager, $config, $xmlConfig);
+        $config->method('getGridLayoutName')->willReturn('foobar');
+
+        $repository = new GridLayoutRepository(
+            $this->createMock(ManagerInterface::class),
+            $config,
+            $this->createMock(XmlConfig::class)
+        );
         $repository->setComponent($component);
 
-        $this->assertEquals('foobar', $repository->getValue());
+        $this->assertSame('foobar', $repository->getValue());
     }
 
-    final public function testSaveValue()
+    public function testSaveValue(): void
     {
         $checkoutSession = $this->createMock(Session::class);
+        $checkoutSession->expects($this->once())
+            ->method('__call')
+            ->with('setCurrentGridLayout', ['foobar']);
 
         $url = $this->createMock(UrlInterface::class);
-        $url->method('getUrl')->willReturn('foobar');
+        $url->method('getUrl')->with('checkout')->willReturn('https://example.com/checkout');
 
         $urlFactory = $this->createMock(UrlFactory::class);
         $urlFactory->method('create')->willReturn($url);
@@ -63,17 +62,23 @@ final class GridLayoutRepositoryTest extends TestCase
         $component->method('getContext')->willReturn($context);
 
         $messageManager = $this->createMock(ManagerInterface::class);
-        $config = $this->createMock(Config::class);
+        $messageManager->expects($this->once())->method('addNoticeMessage');
+        $messageManager->expects($this->never())->method('addErrorMessage');
+
         $xmlConfig = $this->createMock(XmlConfig::class);
         $xmlConfig->method('getGridLayouts')->willReturn(['foobar' => $this->createMock(GridLayout::class)]);
-        $repository = new GridLayoutRepository($messageManager, $config, $xmlConfig);
+        $repository = new GridLayoutRepository($messageManager, $this->createMock(Config::class), $xmlConfig);
         $repository->setComponent($component);
 
-        $this->expectException(RedirectException::class);
-        $repository->saveValue('foobar');
+        try {
+            $repository->saveValue('foobar');
+            $this->fail('Expected a RedirectException');
+        } catch (RedirectException $exception) {
+            $this->assertSame('https://example.com/checkout', $exception->getUrl());
+        }
     }
 
-    final public function testSaveValueWithUnknownGridLayout()
+    public function testSaveValueWithUnknownGridLayout(): void
     {
         $component = $this->createMock(ComponentInterface::class);
         $component->expects($this->never())->method('getContext');
@@ -82,12 +87,40 @@ final class GridLayoutRepositoryTest extends TestCase
         $messageManager->expects($this->once())->method('addErrorMessage');
         $messageManager->expects($this->never())->method('addNoticeMessage');
 
-        $config = $this->createMock(Config::class);
         $xmlConfig = $this->createMock(XmlConfig::class);
         $xmlConfig->method('getGridLayouts')->willReturn(['default_grid' => $this->createMock(GridLayout::class)]);
-        $repository = new GridLayoutRepository($messageManager, $config, $xmlConfig);
+        $repository = new GridLayoutRepository($messageManager, $this->createMock(Config::class), $xmlConfig);
         $repository->setComponent($component);
 
         $repository->saveValue('<script>alert(1)</script>');
+    }
+
+    #[DataProvider('getInvalidValues')]
+    public function testSaveValueWithInvalidValue(mixed $value): void
+    {
+        $component = $this->createMock(ComponentInterface::class);
+        $component->expects($this->never())->method('getContext');
+
+        $messageManager = $this->createMock(ManagerInterface::class);
+        $messageManager->expects($this->never())->method('addErrorMessage');
+        $messageManager->expects($this->never())->method('addNoticeMessage');
+
+        $xmlConfig = $this->createMock(XmlConfig::class);
+        $xmlConfig->expects($this->never())->method('getGridLayouts');
+
+        $repository = new GridLayoutRepository($messageManager, $this->createMock(Config::class), $xmlConfig);
+        $repository->setComponent($component);
+
+        $repository->saveValue($value);
+    }
+
+    public static function getInvalidValues(): array
+    {
+        return [
+            'null' => [null],
+            'empty string' => [''],
+            'integer' => [42],
+            'array' => [['foobar']],
+        ];
     }
 }

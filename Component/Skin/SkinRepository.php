@@ -22,11 +22,6 @@ class SkinRepository extends ComponentRepository
 
     public function getValue(): mixed
     {
-        $currentSkin = (string)$this->getContext()->getCheckoutSession()->getCurrentSkin();
-        if (!empty($currentSkin)) {
-            return $currentSkin;
-        }
-
         return $this->config->getSkin();
     }
 
