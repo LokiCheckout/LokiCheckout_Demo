@@ -65,9 +65,9 @@
         }
     ],
     "tests": {
-        "unit": 3,
-        "integration": 0,
-        "functional": 0
+        "unit": 46,
+        "integration": 46,
+        "functional": 24
     },
     "module_name": "LokiCheckout_Demo",
     "composer_name": "loki-checkout/magento2-demo",
