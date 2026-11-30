@@ -44,7 +44,10 @@ class ComponentsTest extends TestCase
         $this->assertInstanceOf($contextClass, $component->getContext());
         $this->assertInstanceOf($viewModelClass, $component->getViewModel());
         $this->assertInstanceOf($repositoryClass, $component->getRepository());
-        $this->assertInstanceOf(CheckoutSession::class, $component->getContext()->getCheckoutSession());
+        $this->assertInstanceOf(
+            CheckoutSession::class,
+            call_user_func([$component->getContext(), 'getCheckoutSession'])
+        );
     }
 
     public static function getComponentDefinitions(): array

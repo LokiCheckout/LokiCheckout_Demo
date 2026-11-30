@@ -80,7 +80,7 @@ class AddtocartTest extends AbstractController
     #[DataFixture(ProductFixture::class, ['sku' => 'demo-product'], 'product')]
     public function testRejectsGetRequest(): void
     {
-        $this->getRequest()->setMethod(HttpRequest::METHOD_GET);
+        $this->getHttpRequest()->setMethod(HttpRequest::METHOD_GET);
         $this->dispatch(self::URI);
 
         $this->assertCount(0, $this->getQuoteItems());
@@ -89,9 +89,17 @@ class AddtocartTest extends AbstractController
     private function dispatchPost(array $params): void
     {
         $params['form_key'] = $this->_objectManager->get(FormKey::class)->getFormKey();
-        $this->getRequest()->setMethod(HttpRequest::METHOD_POST);
-        $this->getRequest()->setPostValue($params);
+        $this->getHttpRequest()->setMethod(HttpRequest::METHOD_POST);
+        $this->getHttpRequest()->setPostValue($params);
         $this->dispatch(self::URI);
+    }
+
+    private function getHttpRequest(): HttpRequest
+    {
+        /** @var HttpRequest $request */
+        $request = $this->getRequest();
+
+        return $request;
     }
 
     private function getQuoteItems(): array
