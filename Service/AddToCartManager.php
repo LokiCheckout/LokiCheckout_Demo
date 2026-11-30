@@ -49,7 +49,6 @@ class AddToCartManager
         $this->formKey->getFormKey();
 
         $quote = $this->checkoutSession->getQuote();
-        $quote->getId();
 
         $product = $this->productFromConfig->execute([]);
         $productQty = isset($config['qty']) ? max(1, (int)$config['qty']) : 1;
