@@ -73,6 +73,8 @@ class AddToCartManager
             }
         }
 
+        $quote->getBillingAddress();
+        $quote->getShippingAddress()->setCollectShippingRates(true);
         $quote->setTotalsCollectedFlag(false);
         $quote->collectTotals();
         $this->cartRepository->save($quote);
