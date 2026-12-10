@@ -9,7 +9,7 @@ test.describe('LokiCheckout_Demo grid layout switcher', () => {
         test(`should list the grid layouts with the current layout selected (${theme.name})`, async ({page, context}) => {
             await setupThemedCheckout(page, context, config, theme);
 
-            const switcher = new Switcher(page, 'grid-layout-switcher');
+            const switcher = new Switcher(page, 'grid-layout-switcher', 'loki-checkout-demo-grid-layout-switcher');
             await expect(switcher.getLocator()).toBeVisible();
             await expect(switcher.getLocator()).toHaveValue('default_grid');
             await expect(switcher.getLocator().locator('option[value="dutch_demo_grid"]')).toHaveCount(1);
@@ -18,7 +18,7 @@ test.describe('LokiCheckout_Demo grid layout switcher', () => {
         test(`should switch the grid layout and remember it (${theme.name})`, async ({page, context}) => {
             await setupThemedCheckout(page, context, config, theme);
 
-            const switcher = new Switcher(page, 'grid-layout-switcher');
+            const switcher = new Switcher(page, 'grid-layout-switcher', 'loki-checkout-demo-grid-layout-switcher');
             await switcher.select('dutch_demo_grid');
 
             await expect(page.getByText('Switching to dutch_demo_grid grid layout')).toBeVisible();

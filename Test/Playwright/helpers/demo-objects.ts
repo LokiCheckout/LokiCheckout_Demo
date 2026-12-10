@@ -61,13 +61,19 @@ export async function postAddToCart(page: Page, context: BrowserContext, params:
 export class Switcher {
     page: Page;
     name: string;
+    testId?: string;
 
-    constructor(page: Page, name: 'skin-switcher' | 'grid-layout-switcher') {
+    constructor(page: Page, name: 'skin-switcher' | 'grid-layout-switcher', testId?: string) {
         this.page = page;
         this.name = name;
+        this.testId = testId;
     }
 
     getLocator(): Locator {
+        if (this.testId) {
+            return this.page.getByTestId(this.testId).locator(`select[name="${this.name}"]`);
+        }
+
         return this.page.locator(`select[name="${this.name}"]`).filter({visible: true});
     }
 
