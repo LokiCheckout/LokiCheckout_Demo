@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.38] - 10 December 2026
+### Fixed
+- Quote totals were saved as zero (items without row totals) when the demo added products to the cart; addresses are now initialized before collecting totals
+- Skin and grid layout repositories returned stale or invalid session values; the validated configuration value is now used
+- Remove duplicate Loki_CssUtils module sequence
+- Add missing nl_NL translations of frontend strings
+- Declare missing loki/magento2-field-components dependency and Loki_FieldComponents module sequence
+
 ## [2.0.37] - 16 October 2026
 ### Fixed
 - Escape URLs properly and remove double escaping
