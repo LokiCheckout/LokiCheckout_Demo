@@ -4,6 +4,7 @@
         "LokiCheckout_DevProfiles",
         "Loki_Components",
         "Loki_CssUtils",
+        "Loki_FieldComponents",
         "Magento_Backend",
         "Magento_Catalog",
         "Magento_Checkout",
