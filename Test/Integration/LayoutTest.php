@@ -48,7 +48,7 @@ class LayoutTest extends TestCase
                 'LokiCheckout_Demo::grid-layout-switcher.phtml',
             ],
             ['luma_loki_checkout', 'loki-checkout-demo.tourguide-start', 'LokiCheckout_Demo::tourguide-start.phtml'],
-            ['luma_loki_checkout', 'loki-checkout-demo.tourguide-js', 'LokiCheckout_Demo::luma/tourguide-js.phtml'],
+            ['luma_loki_checkout', 'loki-checkout-demo.tourguide-js', 'LokiCheckout_Demo::script/tourguide-luma.phtml'],
             ['hyva_loki_checkout', 'loki-checkout-demo.skin-switcher', 'LokiCheckout_Demo::skin-switcher.phtml'],
             [
                 'hyva_loki_checkout',
@@ -56,7 +56,7 @@ class LayoutTest extends TestCase
                 'LokiCheckout_Demo::grid-layout-switcher.phtml',
             ],
             ['hyva_loki_checkout', 'loki-checkout-demo.tourguide-start', 'LokiCheckout_Demo::tourguide-start.phtml'],
-            ['hyva_loki_checkout', 'loki-checkout-demo.tourguide-js', 'LokiCheckout_Demo::hyva/tourguide-js.phtml'],
+            ['hyva_loki_checkout', 'loki-checkout-demo.tourguide-js', 'LokiCheckout_Demo::script/tourguide-hyva.phtml'],
             ['hyva_default', 'demo_notice', 'LokiCheckout_Demo::hyva/demo-login.phtml'],
             [
                 'hyva_default',

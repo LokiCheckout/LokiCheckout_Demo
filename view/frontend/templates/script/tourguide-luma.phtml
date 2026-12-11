@@ -1,0 +1,38 @@
+<?php
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+
+/** @version 2.0.38 */
+/** @var Template $block */
+?>
+<script>
+    (function () {
+        const initTourGuide = function (tourguide) {
+            window.tg = new tourguide.TourGuideClient({
+                backdropColor: "rgba(20,20,21,0.24)"
+            });
+
+            const bindStartButton = function () {
+                const startButton = document.getElementById('tourguide-start');
+                if (startButton) {
+                    startButton.addEventListener('click', function () {
+                        window.tg.start();
+                    });
+                }
+            };
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bindStartButton);
+            } else {
+                bindStartButton();
+            }
+        };
+
+        if (typeof require !== 'undefined') {
+            require(['LokiCheckout_Demo/js/tour'], initTourGuide);
+        } else {
+            initTourGuide(window.tourguide);
+        }
+    })();
+</script>

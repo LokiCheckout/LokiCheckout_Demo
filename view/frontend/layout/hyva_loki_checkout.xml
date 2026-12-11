@@ -25,7 +25,7 @@
             <block
                 name="loki-checkout-demo.tourguide-js"
                 ifconfig="loki_checkout/demo/enabled"
-                template="LokiCheckout_Demo::hyva/tourguide-js.phtml"
+                template="LokiCheckout_Demo::script/tourguide-hyva.phtml"
             />
         </referenceBlock>
     </body>

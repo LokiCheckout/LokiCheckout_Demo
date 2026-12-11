@@ -11,11 +11,6 @@ use Magento\Framework\View\Element\Template;
 /** @var CssClass $css */
 ?>
 <div class="<?= $escaper->escapeHtml($css('hidden md:block order-12 w-max px-2 py-2 rounded-sm border border-lime-400 bg-lime-900 text-white', '')) ?>">
-    <button id="tourguide-start">Start your Loki tour</button>
+    <button type="button" id="tourguide-start">Start your Loki tour</button>
 </div>
 
-<script>
-    document.getElementById('tourguide-start').addEventListener('click', function () {
-        tg.start();
-    });
-</script>

@@ -25,7 +25,7 @@
 
         <referenceBlock name="loki.script">
             <block name="loki-checkout-demo.tourguide-js" ifconfig="loki_checkout/demo/enabled"
-                   template="LokiCheckout_Demo::luma/tourguide-js.phtml"
+                   template="LokiCheckout_Demo::script/tourguide-luma.phtml"
             />
         </referenceBlock>
     </body>

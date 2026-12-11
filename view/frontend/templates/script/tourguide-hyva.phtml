@@ -11,10 +11,16 @@ use Magento\Framework\View\Element\Template;
 <script src="<?= $escaper->escapeUrl($block->getViewFileUrl("LokiCheckout_Demo::js/tour.js")) ?>" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <script>
-    let tg = null;
-    document.addEventListener('DOMContentLoaded', function() {
-        tg = new tourguide.TourGuideClient({
+    document.addEventListener('DOMContentLoaded', function () {
+        window.tg = new tourguide.TourGuideClient({
             backdropColor: "rgba(20,20,21,0.24)"
         });
+
+        const startButton = document.getElementById('tourguide-start');
+        if (startButton) {
+            startButton.addEventListener('click', function () {
+                window.tg.start();
+            });
+        }
     });
 </script>
