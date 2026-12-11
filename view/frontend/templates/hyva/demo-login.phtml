@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use Loki\CssUtils\Util\CssClass;
+use LokiCheckout\Demo\ViewModel\DemoLogin;
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
 
@@ -9,6 +10,11 @@ use Magento\Framework\View\Element\Template;
 /** @var Escaper $escaper */
 /** @var Template $block */
 /** @var CssClass $css */
+
+$demoLogin = $block->getData('view_model');
+if (false === $demoLogin instanceof DemoLogin || false === $demoLogin->isVisible()) {
+    return;
+}
 
 $blockId = str_replace('.', '-', $block->getNameInLayout());
 ?>
@@ -20,6 +26,6 @@ $blockId = str_replace('.', '-', $block->getNameInLayout());
             <?= $escaper->escapeHtml(__('Try Demo Customer Access')) ?>
         </strong>
     </p>
-    <p><span><?= $escaper->escapeHtml(__('Email')) ?>:</span> roni_cost@example.com</p>
-    <p><span><?= $escaper->escapeHtml(__('Password')) ?>:</span> roni_cost3@example.com</p>
+    <p><span><?= $escaper->escapeHtml(__('Email')) ?>:</span> <?= $escaper->escapeHtml($demoLogin->getEmail()) ?></p>
+    <p><span><?= $escaper->escapeHtml(__('Password')) ?>:</span> <?= $escaper->escapeHtml($demoLogin->getPassword()) ?></p>
 </div>

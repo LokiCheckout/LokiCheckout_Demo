@@ -4,6 +4,8 @@
         <loki_checkout>
             <demo>
                 <enabled>0</enabled>
+                <login_email/>
+                <login_password/>
             </demo>
         </loki_checkout>
     </default>

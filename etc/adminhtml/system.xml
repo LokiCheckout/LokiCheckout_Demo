@@ -15,6 +15,32 @@
                     <tooltip>Enables the demo add-to-cart route, the skin and grid layout switchers, the tourguide, the demo login notice and the demo homepage. Never enable this on a production shop.</tooltip>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
+                <field id="login_email"
+                       translate="label tooltip"
+                       type="text"
+                       sortOrder="2"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Demo customer email</label>
+                    <tooltip>Shown publicly on the login forms. Only use a throwaway customer account. The demo login notice is hidden when the email or password is empty.</tooltip>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="login_password"
+                       translate="label tooltip"
+                       type="text"
+                       sortOrder="3"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Demo customer password</label>
+                    <tooltip>Shown publicly on the login forms. Only use a throwaway customer account. The demo login notice is hidden when the email or password is empty.</tooltip>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
             </group>
         </section>
     </system>

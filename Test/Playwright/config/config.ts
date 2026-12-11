@@ -19,6 +19,8 @@ const config = merge(coreConfig, {
     ],
     config: {
         'loki_checkout/demo/enabled': 1,
+        'loki_checkout/demo/login_email': 'roni_cost@example.com',
+        'loki_checkout/demo/login_password': 'roni_cost3@example.com',
         'loki_checkout/general/theme': 'onestep',
         'loki_checkout/general/grid_layout': 'default_grid',
     }
@@ -27,6 +29,13 @@ const config = merge(coreConfig, {
 export const disabledConfig = merge(config, {
     config: {
         'loki_checkout/demo/enabled': 0,
+    }
+});
+
+export const noDemoLoginConfig = merge(config, {
+    config: {
+        'loki_checkout/demo/login_email': '',
+        'loki_checkout/demo/login_password': '',
     }
 });
 

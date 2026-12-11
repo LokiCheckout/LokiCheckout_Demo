@@ -24,4 +24,17 @@ final class ConfigTest extends TestCase
 
         $this->assertSame($flag, (new Config($scopeConfig))->isEnabled());
     }
+
+    public function testGetLoginCredentials(): void
+    {
+        $scopeConfig = $this->createMock(ScopeConfigInterface::class);
+        $scopeConfig->method('getValue')->willReturnMap([
+            ['loki_checkout/demo/login_email', ScopeInterface::SCOPE_STORE, null, ' demo@example.com '],
+            ['loki_checkout/demo/login_password', ScopeInterface::SCOPE_STORE, null, null],
+        ]);
+
+        $config = new Config($scopeConfig);
+        $this->assertSame('demo@example.com', $config->getLoginEmail());
+        $this->assertSame('', $config->getLoginPassword());
+    }
 }

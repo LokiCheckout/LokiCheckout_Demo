@@ -25,6 +25,13 @@ class ConfigTest extends TestCase
         $this->assertTrue(ObjectManager::getInstance()->get(Config::class)->isEnabled());
     }
 
+    public function testLoginCredentialsAreEmptyByDefault(): void
+    {
+        $config = ObjectManager::getInstance()->get(Config::class);
+        $this->assertSame('', $config->getLoginEmail());
+        $this->assertSame('', $config->getLoginPassword());
+    }
+
     public function testDemoSkinAndGridLayoutAreAddedToXmlConfig(): void
     {
         $xmlConfig = ObjectManager::getInstance()->get(XmlConfig::class);
