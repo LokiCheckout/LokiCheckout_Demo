@@ -76,12 +76,13 @@ final class AddtocartTest extends TestCase
         ];
     }
 
-    public function testExecuteShowsLocalizedExceptionMessage(): void
+    public function testExecuteHidesLocalizedExceptionMessage(): void
     {
         $this->config->method('isEnabled')->willReturn(true);
         $this->addToCartManager->method('execute')->willThrowException(new LocalizedException(__('Out of stock')));
-        $this->messageManager->expects($this->once())->method('addErrorMessage')->with('Out of stock');
-        $this->logger->expects($this->never())->method('error');
+        $this->messageManager->expects($this->once())->method('addErrorMessage')
+            ->with($this->callback(fn ($message) => (string)$message === 'Unable to add a product to your cart.'));
+        $this->logger->expects($this->once())->method('error');
         $this->redirect->expects($this->once())->method('setPath')->with('checkout');
 
         $this->getController()->execute();

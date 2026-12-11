@@ -30,6 +30,8 @@ All demo features are disabled by default. Enable them on a demo site only:
 bin/magento config:set loki_checkout/demo/enabled 1
 ```
 
+The demo features include a route (`loki_checkout_demo/index/addtocart`) that adds a product to the cart of any visitor. It is meant for demo sites only and is not rate-limited.
+
 ## Third-party code
 The tourguide script `view/frontend/web/js/tour.js` is the unmodified `dist/tour.js` of [@sjmc11/tourguidejs](https://github.com/sjmc11/tourguide-js) version 0.0.18 (MIT license, see `view/frontend/web/js/tour.js.LICENSE`). The tour renders step content as HTML, so only add tour content (`data-tg-tour` attributes) via layout XML, never from user input.
 

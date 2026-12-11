@@ -7,7 +7,6 @@ use LokiCheckout\Demo\Service\AddToCartManager;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\Result\RedirectFactory;
-use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NotFoundException;
 use Magento\Framework\Message\ManagerInterface as MessageManager;
 use Psr\Log\LoggerInterface;
@@ -38,8 +37,6 @@ class Addtocart implements HttpPostActionInterface
 
         try {
             $this->addToCartManager->execute($this->getConfigFromRequest());
-        } catch (LocalizedException $e) {
-            $this->messageManager->addErrorMessage($e->getMessage());
         } catch (Throwable $e) {
             $this->logger->error('LokiCheckout_Demo: Failed to add product to cart', ['exception' => $e]);
             $this->messageManager->addErrorMessage(__('Unable to add a product to your cart.'));
