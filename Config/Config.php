@@ -33,6 +33,6 @@ class Config
 
     private function getString(string $path): string
     {
-        return trim((string)$this->scopeConfig->getValue($path, ScopeInterface::SCOPE_STORE));
+        return trim((string)$this->scopeConfig->getValue($path, ScopeInterface::SCOPE_STORE), " \n\r\t\v\0");
     }
 }
