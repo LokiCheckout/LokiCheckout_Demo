@@ -48,6 +48,17 @@ class AddToCartManagerTest extends TestCase
         $this->assertStringContainsString('Demo Product', $messages[0]->getText());
     }
 
+    #[DataFixture(ProductFixture::class, ['sku' => 'demo-product', 'name' => 'Demo & <Product>'], 'product')]
+    public function testSuccessMessageContainsUnescapedProductName(): void
+    {
+        ObjectManager::getInstance()->get(AddToCartManager::class)->execute();
+
+        $messages = $this->getMessageManager()->getMessages()->getItemsByType(MessageInterface::TYPE_SUCCESS);
+        $this->assertCount(1, $messages);
+        $this->assertStringContainsString('"Demo & <Product>"', $messages[0]->getText());
+        $this->assertSame('default_message_identifier', $messages[0]->getIdentifier());
+    }
+
     #[DataFixture(ProductFixture::class, ['sku' => 'demo-product'], 'product')]
     public function testExecuteWithUnknownProfileAddsWarning(): void
     {

@@ -5,7 +5,6 @@ namespace LokiCheckout\Demo\Service;
 use LokiCheckout\Demo\Util\ProductFromConfig;
 use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\Data\Form\FormKey;
-use Magento\Framework\Escaper;
 use Magento\Framework\Exception\InputException;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
@@ -32,7 +31,6 @@ class AddToCartManager
         private Manager $messageManager,
         private SessionManagerInterface $sessionManager,
         private FormKey $formKey,
-        private Escaper $escaper,
         private DevProfilesConfig $devProfilesConfig,
     ) {
     }
@@ -52,7 +50,7 @@ class AddToCartManager
 
         $quote = $this->checkoutSession->getQuote();
 
-        $product = $this->productFromConfig->execute([]);
+        $product = $this->productFromConfig->execute();
         $productQty = isset($config['qty']) ? max(1, (int)$config['qty']) : 1;
         $result = $quote->addProduct($product, (float)$productQty);
         if (is_string($result)) {
@@ -76,8 +74,7 @@ class AddToCartManager
         $quote->collectTotals();
         $this->cartRepository->save($quote);
 
-        $productName = $this->escaper->escapeHtml((string)$product->getName());
-        $message = __('Product "%1" has been added to your cart.', $productName);
+        $message = __('Product "%1" has been added to your cart.', (string)$product->getName());
         $this->messageManager->addSuccessMessage($message);
     }
 

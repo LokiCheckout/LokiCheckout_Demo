@@ -3,7 +3,6 @@
 namespace LokiCheckout\Demo\Util;
 
 use Magento\Catalog\Api\Data\ProductInterface;
-use Magento\Catalog\Api\ProductRepositoryInterface;
 use Magento\Catalog\Model\Product;
 use Magento\Catalog\Model\Product\Attribute\Source\Status;
 use Magento\Catalog\Model\Product\Visibility;
@@ -16,7 +15,6 @@ use Magento\Store\Model\StoreManagerInterface;
 class ProductFromConfig
 {
     public function __construct(
-        private ProductRepositoryInterface $productRepository,
         private ProductCollectionFactory $productCollectionFactory,
         private StoreManagerInterface $storeManager,
         private Visibility $visibility,
@@ -28,28 +26,8 @@ class ProductFromConfig
      *
      * @throws NoSuchEntityException
      */
-    public function execute(array $config): ProductInterface
+    public function execute(): ProductInterface
     {
-        $storeId = (int)$this->storeManager->getStore()->getId();
-
-        if (isset($config['sku']) && is_scalar($config['sku'])) {
-            $product = $this->loadAllowedProduct(
-                fn () => $this->productRepository->get((string)$config['sku'], false, $storeId)
-            );
-            if ($product instanceof ProductInterface) {
-                return $product;
-            }
-        }
-
-        if (isset($config['id']) && is_numeric($config['id'])) {
-            $product = $this->loadAllowedProduct(
-                fn () => $this->productRepository->getById((int)$config['id'], false, $storeId)
-            );
-            if ($product instanceof ProductInterface) {
-                return $product;
-            }
-        }
-
         $product = $this->getFirstAllowedProduct($this->getCollection(true));
         if ($product instanceof ProductInterface) {
             return $product;
@@ -97,17 +75,6 @@ class ProductFromConfig
         return $collection;
     }
 
-    private function loadAllowedProduct(callable $loader): ?ProductInterface
-    {
-        try {
-            $product = $loader();
-        } catch (NoSuchEntityException $e) {
-            return null;
-        }
-
-        return $this->isAllowed($product) ? $product : null;
-    }
-
     private function getFirstAllowedProduct(ProductCollection $collection): ?ProductInterface
     {
         foreach ($collection as $product) {
@@ -118,27 +85,5 @@ class ProductFromConfig
         }
 
         return null;
-    }
-
-    private function isAllowed(ProductInterface $product): bool
-    {
-        if (false === $product instanceof Product) {
-            return false;
-        }
-
-        if ((int)$product->getStatus() !== Status::STATUS_ENABLED) {
-            return false;
-        }
-
-        if (false === in_array((int)$product->getVisibility(), $this->visibility->getVisibleInSiteIds(), true)) {
-            return false;
-        }
-
-        $websiteId = (int)$this->storeManager->getStore()->getWebsiteId();
-        if (false === in_array($websiteId, array_map('intval', $product->getWebsiteIds()), true)) {
-            return false;
-        }
-
-        return $product->isSalable();
     }
 }

@@ -12,7 +12,6 @@ use Magento\Framework\App\ObjectManager;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\DataFixture;
-use Magento\TestFramework\Fixture\DataFixtureStorageManager;
 use Magento\TestFramework\Fixture\DbIsolation;
 use PHPUnit\Framework\TestCase;
 
@@ -22,23 +21,9 @@ class ProductFromConfigTest extends TestCase
 {
     #[DataFixture(ProductFixture::class, ['sku' => 'demo-first'], 'first')]
     #[DataFixture(ProductFixture::class, ['sku' => 'demo-second'], 'second')]
-    public function testGetProductBySku(): void
+    public function testReturnsFirstProduct(): void
     {
-        $this->assertSame('demo-second', $this->getProductFromConfig()->execute(['sku' => 'demo-second'])->getSku());
-    }
-
-    #[DataFixture(ProductFixture::class, ['sku' => 'demo-first'], 'first')]
-    #[DataFixture(ProductFixture::class, ['sku' => 'demo-second'], 'second')]
-    public function testGetProductById(): void
-    {
-        $id = (int)DataFixtureStorageManager::getStorage()->get('second')->getId();
-        $this->assertSame('demo-second', $this->getProductFromConfig()->execute(['id' => $id])->getSku());
-    }
-
-    #[DataFixture(ProductFixture::class, ['sku' => 'demo-first'], 'first')]
-    public function testUnknownSkuFallsBackToFirstProduct(): void
-    {
-        $this->assertSame('demo-first', $this->getProductFromConfig()->execute(['sku' => 'unknown'])->getSku());
+        $this->assertSame('demo-first', $this->getProductFromConfig()->execute()->getSku());
     }
 
     #[DataFixture(ProductFixture::class, ['sku' => 'demo-disabled', 'status' => Status::STATUS_DISABLED], 'disabled')]
@@ -55,19 +40,14 @@ class ProductFromConfigTest extends TestCase
     #[DataFixture(ProductFixture::class, ['sku' => 'demo-allowed'], 'allowed')]
     public function testNotAllowedProductsAreSkipped(): void
     {
-        $productFromConfig = $this->getProductFromConfig();
-
-        $this->assertSame('demo-allowed', $productFromConfig->execute([])->getSku());
-        $this->assertSame('demo-allowed', $productFromConfig->execute(['sku' => 'demo-disabled'])->getSku());
-        $this->assertSame('demo-allowed', $productFromConfig->execute(['sku' => 'demo-invisible'])->getSku());
-        $this->assertSame('demo-allowed', $productFromConfig->execute(['sku' => 'demo-out-of-stock'])->getSku());
+        $this->assertSame('demo-allowed', $this->getProductFromConfig()->execute()->getSku());
     }
 
     #[DataFixture(ProductFixture::class, ['sku' => 'demo-disabled', 'status' => Status::STATUS_DISABLED], 'disabled')]
     public function testNoProductFound(): void
     {
         $this->expectException(NoSuchEntityException::class);
-        $this->getProductFromConfig()->execute([]);
+        $this->getProductFromConfig()->execute();
     }
 
     private function getProductFromConfig(): ProductFromConfig
