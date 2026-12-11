@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace LokiCheckout\Demo\Test\Integration;
 
+use Loki\Components\Layout\LayoutHandlerComposite;
+use LokiCheckout\Demo\Layout\LayoutHandler;
 use Magento\Framework\App\ObjectManager;
+use Magento\Framework\ObjectManager\ConfigInterface as ObjectManagerConfig;
 use Magento\Framework\View\LayoutFactory;
 use Magento\TestFramework\Fixture\AppArea;
+use Magento\TestFramework\Fixture\Config;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -29,6 +33,52 @@ class LayoutTest extends TestCase
         $block = $blocks[0];
         $this->assertSame($template, (string)$block['template']);
         $this->assertSame('loki_checkout/demo/enabled', (string)$block['ifconfig']);
+    }
+
+    public function testCheckoutHandleContainsNoUngatedDemoChanges(): void
+    {
+        $xml = $this->getHandleXml('loki_checkout');
+
+        $this->assertStringNotContainsString('robots', $xml);
+        $this->assertStringNotContainsString('data-tg-tour', $xml);
+        $this->assertStringNotContainsString('setPageTitle', $xml);
+        $this->assertStringNotContainsString('LokiCheckout_Demo::images/truck.svg', $xml);
+    }
+
+    public function testDemoHandleContainsTourAndTitle(): void
+    {
+        $xml = $this->getHandleXml('loki_checkout_demo');
+
+        $this->assertStringContainsString('data-tg-tour', $xml);
+        $this->assertStringContainsString('Loki Checkout', $xml);
+        $this->assertStringNotContainsString('robots', $xml);
+    }
+
+    public function testLayoutHandlerIsRegistered(): void
+    {
+        $arguments = ObjectManager::getInstance()->get(ObjectManagerConfig::class)
+            ->getArguments(LayoutHandlerComposite::class);
+
+        $this->assertSame(
+            LayoutHandler::class,
+            $arguments['layoutHandlers']['LokiCheckout_Demo::layoutHandler']['instance'] ?? null
+        );
+    }
+
+    #[Config('loki_checkout/demo/enabled', 1, 'store', 'default')]
+    public function testDemoHandleIsAddedWhenEnabled(): void
+    {
+        $handles = ObjectManager::getInstance()->get(LayoutHandler::class)->get(['default', 'loki_checkout']);
+
+        $this->assertContains('loki_checkout_demo', $handles);
+    }
+
+    #[Config('loki_checkout/demo/enabled', 0, 'store', 'default')]
+    public function testDemoHandleIsNotAddedWhenDisabled(): void
+    {
+        $handles = ObjectManager::getInstance()->get(LayoutHandler::class)->get(['default', 'loki_checkout']);
+
+        $this->assertNotContains('loki_checkout_demo', $handles);
     }
 
     public static function getDemoBlocks(): array
@@ -65,5 +115,14 @@ class LayoutTest extends TestCase
             ],
             ['cms_index_index', 'loki-demo.banner', 'LokiCheckout_Demo::homepage.phtml'],
         ];
+    }
+
+    private function getHandleXml(string $handle): string
+    {
+        $layout = ObjectManager::getInstance()->get(LayoutFactory::class)->create();
+        $update = $layout->getUpdate();
+        $update->load([$handle]);
+
+        return (string)$update->asString();
     }
 }

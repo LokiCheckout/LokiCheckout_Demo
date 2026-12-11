@@ -1,18 +1,6 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:View/Layout:etc/page_configuration.xsd">
-    <head>
-        <meta name="keywords" content="magento,luma,hyva,checkout,mage-os,yireo,loki,lokicheckout"/>
-        <meta name="description" content="A better Magento 2 checkout"/>
-        <meta name="robots" content="INDEX,FOLLOW"/>
-    </head>
-
     <body>
-        <referenceBlock name="page.main.title">
-            <action method="setPageTitle">
-                <argument name="title" xsi:type="string">Loki Checkout</argument>
-            </action>
-        </referenceBlock>
-
         <referenceContainer name="loki-checkout.sidebar">
             <block ifconfig="loki_checkout/demo/enabled" template="LokiCheckout_Demo::powered-by.phtml" before="-"/>
         </referenceContainer>
@@ -41,86 +29,5 @@
                    template="LokiCheckout_Demo::tourguide-css.phtml"
             />
         </referenceBlock>
-
-        <referenceBlock name="loki-checkout.steps">
-            <arguments>
-                <argument name="html_attributes" xsi:type="array">
-                    <item name="data-tg-tour" xsi:type="string">Each step is a child-block to the main block
-                        loki-checkout.steps with a Loki Component implementing specific interfaces. The step is added
-                        automatically to the progress bar. Reversing the steps means reversing the ordering of the
-                        blocks in the layout.
-                    </item>
-                </argument>
-            </arguments>
-        </referenceBlock>
-
-        <referenceBlock name="loki-checkout.shipping.address.region">
-            <arguments>
-                <argument name="html_attributes" xsi:type="array">
-                    <item name="data-tg-tour" xsi:type="string">Whenever the country changes, the region is refreshed.
-                        The region either uses an input template or a select template, depending on whether pre-filled
-                        regions exist. Everything is refreshed in a single HTTP request. Bam.
-                    </item>
-                </argument>
-            </arguments>
-        </referenceBlock>
-
-        <referenceBlock name="loki-checkout.shipping.address.postcode">
-            <arguments>
-                <argument name="html_attributes" xsi:type="array">
-                    <item name="data-tg-tour" xsi:type="string">Postcodes are validated with the Magento core its regex
-                        system. Nothing else needed. The regex is handled both server-side (PHP validator) and
-                        client-side (JS validator). Additionally, an extension exists to validate Dutch postcodes using
-                        the Postcode NL API. Additional validators are easily developed.
-                    </item>
-                </argument>
-            </arguments>
-        </referenceBlock>
-
-        <referenceBlock name="loki-checkout.shipping.address.vat_id">
-            <arguments>
-                <argument name="html_attributes" xsi:type="array">
-                    <item name="data-tg-tour" xsi:type="string">Whenever the company field or the VAT ID field changes,
-                        the VAT ID will be saved. When the country is within the EU, the VAT ID will be automatically
-                        checked with the EU VIES service.
-                    </item>
-                </argument>
-            </arguments>
-        </referenceBlock>
-
-        <referenceBlock name="loki-checkout.shipping.methods">
-            <arguments>
-                <argument name="html_attributes" xsi:type="array">
-                    <item name="data-tg-tour" xsi:type="string">Each shipping method that is supported by the Magento
-                        core is automatically added here as well. With the selection of a shipping method, custom child
-                        templates are easily rendered. And with a custom JavaScript event, things can easily be extended
-                        on the JavaScript-side as well.
-                    </item>
-                </argument>
-            </arguments>
-        </referenceBlock>
-
-        <block name="loki-checkout.shipping.methods.lokisimpleshipping_lokisimpleshipping">
-            <arguments>
-                <argument name="description" xsi:type="string">Pickup locations that are simply managed from the Magento Admin Panel</argument>
-                <argument name="icon" xsi:type="string">LokiCheckout_Demo::images/loki.svg</argument>
-                <argument name="icon_attributes" xsi:type="array">
-                    <item name="width" xsi:type="string">30</item>
-                    <item name="height" xsi:type="string">30</item>
-                </argument>
-            </arguments>
-        </block>
-
-        <block name="loki-checkout.shipping.methods.flatrate_flatrate">
-            <arguments>
-                <argument name="icon" xsi:type="string">LokiCheckout_Demo::images/truck.svg</argument>
-            </arguments>
-        </block>
-
-        <block name="loki-checkout.shipping.methods.tablerate_bestway">
-            <arguments>
-                <argument name="icon" xsi:type="string">LokiCheckout_Demo::images/truck.svg</argument>
-            </arguments>
-        </block>
     </body>
 </page>

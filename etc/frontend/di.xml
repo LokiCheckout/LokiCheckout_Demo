@@ -3,4 +3,12 @@
     <type name="LokiCheckout\Core\Config\Config">
         <plugin name="LokiCheckout_Demo::overrideConfigFromSessionPlugin" type="LokiCheckout\Demo\Plugin\OverrideConfigFromSessionPlugin"/>
     </type>
+
+    <type name="Loki\Components\Layout\LayoutHandlerComposite">
+        <arguments>
+            <argument name="layoutHandlers" xsi:type="array">
+                <item name="LokiCheckout_Demo::layoutHandler" xsi:type="object">LokiCheckout\Demo\Layout\LayoutHandler</item>
+            </argument>
+        </arguments>
+    </type>
 </config>
