@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LokiCheckout\Demo\Test\Integration\Service;
 
 use LokiCheckout\Demo\Service\AddToCartManager;
+use LokiCheckout\DevProfiles\Config\Config as DevProfilesConfig;
 use Magento\Catalog\Test\Fixture\Product as ProductFixture;
 use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\App\ObjectManager;
@@ -58,6 +59,39 @@ class AddToCartManagerTest extends TestCase
         $warnings = $this->getMessageManager()->getMessages()->getItemsByType(MessageInterface::TYPE_WARNING);
         $this->assertCount(1, $warnings);
         $this->assertStringContainsString('does-not-exist', $warnings[0]->getText());
+    }
+
+    #[DataFixture(ProductFixture::class, ['sku' => 'demo-product'], 'product')]
+    public function testExecuteAppliesProfileWhenDevProfilesEnabled(): void
+    {
+        $this->getAddToCartManager(true)->execute(['profile' => 'netherlands']);
+
+        $quote = ObjectManager::getInstance()->get(CheckoutSession::class)->getQuote();
+        $this->assertSame('NL', $quote->getShippingAddress()->getCountryId());
+    }
+
+    #[DataFixture(ProductFixture::class, ['sku' => 'demo-product'], 'product')]
+    public function testExecuteIgnoresProfileWhenDevProfilesDisabled(): void
+    {
+        $this->getAddToCartManager(false)->execute(['profile' => 'netherlands']);
+
+        $quote = ObjectManager::getInstance()->get(CheckoutSession::class)->getQuote();
+        $this->assertCount(1, $quote->getAllVisibleItems());
+        $this->assertNotSame('NL', $quote->getShippingAddress()->getCountryId());
+        $this->assertNull($quote->getCustomerEmail());
+
+        $warnings = $this->getMessageManager()->getMessages()->getItemsByType(MessageInterface::TYPE_WARNING);
+        $this->assertCount(0, $warnings);
+    }
+
+    private function getAddToCartManager(bool $devProfilesEnabled): AddToCartManager
+    {
+        $devProfilesConfig = $this->createMock(DevProfilesConfig::class);
+        $devProfilesConfig->method('isEnabled')->willReturn($devProfilesEnabled);
+
+        return ObjectManager::getInstance()->create(AddToCartManager::class, [
+            'devProfilesConfig' => $devProfilesConfig,
+        ]);
     }
 
     private function getMessageManager(): MessageManager

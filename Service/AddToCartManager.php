@@ -15,6 +15,7 @@ use Magento\Framework\Stdlib\Cookie\CookieSizeLimitReachedException;
 use Magento\Framework\Stdlib\Cookie\FailureToSendException;
 use Magento\Quote\Api\CartRepositoryInterface;
 use LokiCheckout\Core\ViewModel\CheckoutState;
+use LokiCheckout\DevProfiles\Config\Config as DevProfilesConfig;
 use LokiCheckout\DevProfiles\Profile\ProfileListing;
 use LokiCheckout\DevProfiles\Service\ProfileManager;
 use RuntimeException;
@@ -32,6 +33,7 @@ class AddToCartManager
         private SessionManagerInterface $sessionManager,
         private FormKey $formKey,
         private Escaper $escaper,
+        private DevProfilesConfig $devProfilesConfig,
     ) {
     }
 
@@ -65,12 +67,7 @@ class AddToCartManager
         $this->checkoutState->setQuote($quote);
 
         if (isset($config['profile']) && is_string($config['profile'])) {
-            try {
-                $profile = $this->profileListing->getProfileByCode($config['profile']);
-                $this->profileManager->switch($profile);
-            } catch (RuntimeException $e) {
-                $this->messageManager->addWarningMessage(__('Unknown profile "%1"', $config['profile']));
-            }
+            $this->switchProfile($config['profile']);
         }
 
         $quote->getBillingAddress();
@@ -82,5 +79,19 @@ class AddToCartManager
         $productName = $this->escaper->escapeHtml((string)$product->getName());
         $message = __('Product "%1" has been added to your cart.', $productName);
         $this->messageManager->addSuccessMessage($message);
+    }
+
+    private function switchProfile(string $profileCode): void
+    {
+        if (false === $this->devProfilesConfig->isEnabled()) {
+            return;
+        }
+
+        try {
+            $profile = $this->profileListing->getProfileByCode($profileCode);
+            $this->profileManager->switch($profile);
+        } catch (RuntimeException $e) {
+            $this->messageManager->addWarningMessage(__('Unknown profile "%1"', $profileCode));
+        }
     }
 }
