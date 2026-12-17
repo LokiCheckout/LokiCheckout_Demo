@@ -12,6 +12,7 @@ use Magento\Framework\View\LayoutFactory;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\Config;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -52,6 +53,24 @@ class LayoutTest extends TestCase
         $this->assertStringContainsString('data-tg-tour', $xml);
         $this->assertStringContainsString('Loki Checkout', $xml);
         $this->assertStringNotContainsString('robots', $xml);
+    }
+
+    #[TestWith(['loki-checkout.customer', 'loki-checkout-demo.public-profile', 'public-profile.phtml'])]
+    #[TestWith(['loki.script', 'loki-checkout-demo.public-profile-script', 'script/public-profile.phtml'])]
+    public function testPublicProfileBlocksRequireTheDemoHandleAndOptIn(
+        string $parent,
+        string $name,
+        string $template
+    ): void {
+        $this->assertStringNotContainsString($name, $this->getHandleXml('loki_checkout'));
+
+        $layout = ObjectManager::getInstance()->get(LayoutFactory::class)->create();
+        $update = $layout->getUpdate();
+        $update->load(['loki_checkout_demo']);
+        $blocks = $update->asSimplexml()->xpath('//referenceBlock[@name="' . $parent . '"]/block[@name="' . $name . '"]');
+        $this->assertCount(1, $blocks);
+        $this->assertSame('loki_checkout/demo/public_profile_enabled', (string)$blocks[0]['ifconfig']);
+        $this->assertSame('LokiCheckout_Demo::' . $template, (string)$blocks[0]['template']);
     }
 
     public function testLayoutHandlerIsRegistered(): void

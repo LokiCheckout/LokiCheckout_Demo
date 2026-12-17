@@ -4,6 +4,7 @@
         <loki_checkout>
             <demo>
                 <enabled>0</enabled>
+                <public_profile_enabled>0</public_profile_enabled>
                 <login_email/>
                 <login_password/>
             </demo>

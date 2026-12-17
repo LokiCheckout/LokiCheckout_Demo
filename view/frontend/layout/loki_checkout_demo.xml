@@ -6,6 +6,23 @@
     </head>
 
     <body>
+        <referenceBlock name="loki-checkout.customer">
+            <block name="loki-checkout-demo.public-profile"
+                   template="LokiCheckout_Demo::public-profile.phtml"
+                   ifconfig="loki_checkout/demo/public_profile_enabled">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">LokiCheckout\Core\ViewModel\CheckoutState</argument>
+                    <argument name="sort_order" xsi:type="number">-10</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+
+        <referenceBlock name="loki.script">
+            <block name="loki-checkout-demo.public-profile-script"
+                   template="LokiCheckout_Demo::script/public-profile.phtml"
+                   ifconfig="loki_checkout/demo/public_profile_enabled"/>
+        </referenceBlock>
+
         <referenceBlock name="page.main.title">
             <action method="setPageTitle">
                 <argument name="title" xsi:type="string">Loki Checkout</argument>

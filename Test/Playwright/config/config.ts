@@ -19,6 +19,7 @@ const config = merge(coreConfig, {
     ],
     config: {
         'loki_checkout/demo/enabled': 1,
+        'loki_checkout/demo/public_profile_enabled': 0,
         'loki_checkout/demo/login_email': 'roni_cost@example.com',
         'loki_checkout/demo/login_password': 'roni_cost3@example.com',
         'loki_checkout/general/theme': 'onestep',

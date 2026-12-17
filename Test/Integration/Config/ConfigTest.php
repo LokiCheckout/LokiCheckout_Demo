@@ -6,7 +6,9 @@ namespace LokiCheckout\Demo\Test\Integration\Config;
 
 use LokiCheckout\Core\Config\XmlConfig;
 use LokiCheckout\Demo\Config\Config;
+use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\ObjectManager;
+use Magento\Store\Model\ScopeInterface;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\Config as ConfigFixture;
 use PHPUnit\Framework\TestCase;
@@ -23,6 +25,15 @@ class ConfigTest extends TestCase
     public function testIsEnabled(): void
     {
         $this->assertTrue(ObjectManager::getInstance()->get(Config::class)->isEnabled());
+    }
+
+    public function testPublicProfileIsExplicitlyDisabledByDefault(): void
+    {
+        $scopeConfig = ObjectManager::getInstance()->get(ScopeConfigInterface::class);
+        $this->assertSame(
+            '0',
+            (string)$scopeConfig->getValue('loki_checkout/demo/public_profile_enabled', ScopeInterface::SCOPE_STORE)
+        );
     }
 
     public function testLoginCredentialsAreEmptyByDefault(): void

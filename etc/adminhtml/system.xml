@@ -41,6 +41,20 @@
                         <field id="enabled">1</field>
                     </depends>
                 </field>
+                <field id="public_profile_enabled"
+                       translate="label tooltip"
+                       type="select"
+                       sortOrder="4"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Enable synthetic guest profile</label>
+                    <tooltip>Lets demo visitors fill empty guest checkout fields with synthetic data without enabling developer profiles.</tooltip>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
             </group>
         </section>
     </system>

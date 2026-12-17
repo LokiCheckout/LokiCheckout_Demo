@@ -1,0 +1,33 @@
+<?php
+declare(strict_types=1);
+
+use Loki\CssUtils\Util\CssClass;
+use LokiCheckout\Core\ViewModel\CheckoutState;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var CssClass $css */
+/** @var CheckoutState $checkoutState */
+$checkoutState = $block->getData('view_model');
+if ($checkoutState->getCustomerSession()->isLoggedIn()) {
+    return;
+}
+?>
+<div class="<?= $escaper->escapeHtmlAttr($css('grid gap-2')) ?>" data-demo-public-profile>
+    <label>
+        <?= $escaper->escapeHtml(__('Demo profile')) ?>
+        <select class="<?= $escaper->escapeHtmlAttr($css('form-select', 'selector')) ?>">
+            <option value="synthetic-shopper"><?= $escaper->escapeHtml(__('Synthetic shopper')) ?></option>
+        </select>
+    </label>
+    <p><?= $escaper->escapeHtml(__('Fills empty guest email and shipping name fields only.')) ?></p>
+    <button type="button" data-apply-demo-profile
+            class="<?= $escaper->escapeHtmlAttr($css('btn btn-secondary', 'button')) ?>">
+        <?= $escaper->escapeHtml(__('Apply demo profile')) ?>
+    </button>
+    <div role="status" data-demo-profile-status
+         data-filled-message="<?= $escaper->escapeHtmlAttr(__('Synthetic details added to empty fields.')) ?>"
+         data-unchanged-message="<?= $escaper->escapeHtmlAttr(__('No empty guest fields to fill.')) ?>"></div>
+</div>
