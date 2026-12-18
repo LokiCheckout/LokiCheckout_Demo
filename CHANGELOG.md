@@ -6,13 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.39] - 18 December 2026
+### Fixed
+- Pass explicit characters to trim() in demo config
+- Drop unused product lookup and double escaping in demo add-to-cart
+- Show a generic error when the demo add-to-cart fails
+- Read demo login credentials from configuration
+- Apply demo checkout layout changes only when enabled
+- Record origin and license of bundled tour.js
+- Render tourguide scripts as CSP-trusted script templates
+- Only apply dev profiles when DevProfiles is enabled
+
 ## [2.0.38] - 10 December 2026
 ### Fixed
 - Quote totals were saved as zero (items without row totals) when the demo added products to the cart; addresses are now initialized before collecting totals
 - Skin and grid layout repositories returned stale or invalid session values; the validated configuration value is now used
-- Remove duplicate Loki_CssUtils module sequence
-- Add missing nl_NL translations of frontend strings
-- Declare missing loki/magento2-field-components dependency and Loki_FieldComponents module sequence
+- Remove duplicate `Loki_CssUtils` module sequence
+- Add missing `nl_NL` translations of frontend strings
+- Declare missing `loki/magento2-field-components` dependency and `Loki_FieldComponents` module sequence
 
 ## [2.0.37] - 16 October 2026
 ### Fixed
