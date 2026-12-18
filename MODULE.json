@@ -63,12 +63,22 @@
             "path": "loki_checkout/demo/enabled",
             "label": "Demo > Enable demo features",
             "description": "Enables the demo add-to-cart route, the skin and grid layout switchers, the tourguide, the demo login notice and the demo homepage. Never enable this on a production shop."
+        },
+        {
+            "path": "loki_checkout/demo/login_email",
+            "label": "Demo > Demo customer email",
+            "description": "Shown publicly on the login forms. Only use a throwaway customer account. The demo login notice is hidden when the email or password is empty."
+        },
+        {
+            "path": "loki_checkout/demo/login_password",
+            "label": "Demo > Demo customer password",
+            "description": "Shown publicly on the login forms. Only use a throwaway customer account. The demo login notice is hidden when the email or password is empty."
         }
     ],
     "tests": {
-        "unit": 21,
-        "integration": 29,
-        "functional": 12
+        "unit": 24,
+        "integration": 37,
+        "functional": 13
     },
     "module_name": "LokiCheckout_Demo",
     "composer_name": "loki-checkout/magento2-demo",
